@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow - Elegant To-Do Manager</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- jsPDF Library untuk Export PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- SF Pro Display Font (Apple Typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Main App -->
+    <div id="mainApp" class="main-app">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-content">
+          <div class="header-left">
+            <i data-lucide="check-circle-2" class="header-logo"></i>
+            <h1 class="header-title">TaskFlow</h1>
+          </div>
+          <div class="header-right">
+            <button id="exportPdfBtn" class="icon-btn" title="Export to PDF">
+              <i data-lucide="download"></i>
+            </button>
+            <button id="clearDataBtn" class="icon-btn" title="Clear All Data">
+              <i data-lucide="trash-2"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+          <div class="progress-info">
+            <span class="progress-label">Progress Hari Ini</span>
+            <span id="progressPercentage" class="progress-percentage">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Task Input Form -->
+      <div class="task-form-container">
+        <form id="taskForm" class="task-form">
+          <div class="form-row">
+            <div class="form-group form-group-full">
+              <label for="taskTitle">Judul Tugas</label>
+              <input
+                type="text"
+                id="taskTitle"
+                placeholder="Masukkan judul tugas..."
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group form-group-full">
+              <label for="taskNote">Catatan Detail</label>
+              <textarea
+                id="taskNote"
+                rows="3"
+                placeholder="Tambahkan detail tugas..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="form-row form-row-grid">
+            <div class="form-group">
+              <label for="taskDeadline">Deadline</label>
+              <input type="datetime-local" id="taskDeadline" required />
+            </div>
+
+            <div class="form-group">
+              <label for="taskPriority">Prioritas</label>
+              <select id="taskPriority" required>
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <i data-lucide="plus-circle"></i>
+            <span>Tambah Tugas</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Task Boards -->
+      <div class="boards-container">
+        <!-- To-Do Board -->
+        <div class="board">
+          <div class="board-header board-header-todo">
+            <div class="board-title-group">
+              <i data-lucide="circle"></i>
+              <h2>To-Do</h2>
+            </div>
+            <span id="todoCount" class="task-count">0</span>
+          </div>
+          <div id="todoList" class="task-list"></div>
+        </div>
+
+        <!-- In Progress Board -->
+        <div class="board">
+          <div class="board-header board-header-progress">
+            <div class="board-title-group">
+              <i data-lucide="loader"></i>
+              <h2>In Progress</h2>
+            </div>
+            <span id="progressCount" class="task-count">0</span>
+          </div>
+          <div id="progressList" class="task-list"></div>
+        </div>
+
+        <!-- Completed Board -->
+        <div class="board">
+          <div class="board-header board-header-completed">
+            <div class="board-title-group">
+              <i data-lucide="check-circle"></i>
+              <h2>Completed</h2>
+            </div>
+            <span id="completedCount" class="task-count">0</span>
+          </div>
+          <div id="completedList" class="task-list"></div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state">
+        <i data-lucide="inbox" class="empty-icon"></i>
+        <h3>Tidak ada tugas</h3>
+        <p>Mulai tambahkan tugas pertama Anda di atas</p>
+      </div>
+    </div>
+
+    <!-- Audio Element untuk Success Sound -->
+    <audio id="successSound" preload="auto">
+      <source src="assets/success.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
